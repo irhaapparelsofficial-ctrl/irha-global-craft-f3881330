@@ -348,17 +348,21 @@ function jsonLdScripts(pathname: string, meta: RouteMeta, product?: BuyerReadyCa
     return `<script data-irha-route-jsonld="true" type="application/ld+json">${JSON.stringify(webPage).replace(/</g, "\\u003c")}</script>`;
   }
 
-  const productSchema = {
+  // Quotation-only B2B manufacturer: publish Service markup, never Product/ProductGroup
+  // commerce rich-result markup (which requires offers, review or aggregateRating).
+  const serviceSchema = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${canonical}#product`,
+    "@type": "Service",
+    "@id": `${canonical}#service`,
     url: canonical,
-    name: product.product_name,
+    name: `Custom ${product.product_name} Manufacturing`,
+    serviceType: "B2B custom apparel manufacturing",
     description: product.opening_answer,
     image: product.gallery,
-    sku: product.reference_code,
+    identifier: product.reference_code,
     category: `${product.main_category_name} > ${product.audience_name} > ${product.product_type_name}`,
-    manufacturer: { "@id": `${SITE_URL}/#organization` },
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: { "@type": "Place", name: "Worldwide" },
   };
   const breadcrumbs = {
     "@context": "https://schema.org",
@@ -371,7 +375,7 @@ function jsonLdScripts(pathname: string, meta: RouteMeta, product?: BuyerReadyCa
       { "@type": "ListItem", position: 5, name: product.product_name, item: canonical },
     ],
   };
-  return [productSchema, breadcrumbs]
+  return [serviceSchema, breadcrumbs]
     .map((value) => `<script data-irha-route-jsonld="true" type="application/ld+json">${JSON.stringify(value).replace(/</g, "\\u003c")}</script>`)
     .join("\n    ");
 }
@@ -453,10 +457,13 @@ async function verify(paths: string[], manifest: ManifestPayload) {
     if (!output.includes('width="1200" height="1200"')) throw new Error(`${product.reference_code} image dimensions missing`);
     if (!output.includes("Sampling and approval workflow")) throw new Error(`${product.reference_code} buyer workflow missing`);
     if (!output.includes(`${escapeHtml(product.product_name)} buyer questions`)) throw new Error(`${product.reference_code} buyer FAQ missing`);
-    if (!output.includes('"@type":"Product"')) throw new Error(`${product.reference_code} Product schema missing`);
+    if (!output.includes('"@type":"Service"')) throw new Error(`${product.reference_code} Service schema missing`);
+    if (/"@type":"(?:Product|ProductGroup)"/.test(output)) {
+      throw new Error(`${product.reference_code} must not publish Product commerce rich-result schema`);
+    }
     if (!output.includes('"@type":"BreadcrumbList"')) throw new Error(`${product.reference_code} Breadcrumb schema missing`);
     if (/"offers"|"review"|"aggregateRating"|"price"/i.test(output.match(/<script data-irha-route-jsonld="true"[\s\S]*?<\/script>/gi)?.join("") ?? "")) {
-      throw new Error(`${product.reference_code} contains unsupported Product commerce schema`);
+      throw new Error(`${product.reference_code} contains unsupported commerce schema properties`);
     }
     if (output.includes(`<title>${HOME_TITLE}</title>`) || /Loading product/i.test(output)) {
       throw new Error(`${product.reference_code} still exposes a generic or loading shell`);

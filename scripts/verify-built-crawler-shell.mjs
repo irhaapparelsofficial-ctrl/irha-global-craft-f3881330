@@ -129,8 +129,9 @@ for (const file of htmlFiles) {
     assert(homepage.about?.["@id"] === PUBLIC_IDENTITY.organizationId, "Homepage WebPage about reference drift");
     assert(homepage.publisher?.["@id"] === PUBLIC_IDENTITY.organizationId, "Homepage WebPage publisher drift");
   }
-  for (const product of nodes.filter((node) => node["@type"] === "Product")) {
-    assert(product.manufacturer?.["@id"] === PUBLIC_IDENTITY.organizationId, `${relativePath} Product manufacturer drift`);
+  assert(!nodes.some((node) => node["@type"] === "Product" || node["@type"] === "ProductGroup"), `${relativePath} publishes forbidden Product commerce schema on a quotation-only site`);
+  for (const service of nodes.filter((node) => node["@type"] === "Service")) {
+    assert(service.provider?.["@id"] === PUBLIC_IDENTITY.organizationId, `${relativePath} Service provider drift`);
   }
 }
 

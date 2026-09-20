@@ -89,11 +89,12 @@ async function verifyProduct(product: BuyerReadyCatalogRoute, products: BuyerRea
     product.image_url,
     `alt="Digital catalogue reference for ${escapeHtml(product.product_name)}, view 1"`,
     'aria-label="Breadcrumb"',
-    '"@type":"Product"',
+    '"@type":"Service"',
     '"@type":"BreadcrumbList"',
     'data-irha-related-products="true"',
   ];
   for (const token of required) if (!html.includes(token)) throw new Error(`${product.reference_code} final product shell missing: ${token}`);
+  if (/"@type":"(?:Product|ProductGroup)"/.test(html)) throw new Error(`${product.reference_code} publishes forbidden Product commerce schema on a quotation-only page`);
   if (html.includes('data-irha-rich-route-shell="true"')) throw new Error(`${product.reference_code} product shell was overwritten by generic enrichment`);
 
   const expectedPool = new Set(expectedRelatedTier(product, products).map((item) => item.canonical_path));
@@ -124,6 +125,7 @@ async function verifyTaxonomy(pathname: string, names: RouteNames) {
   for (const token of required) if (!html.includes(token)) throw new Error(`Final taxonomy shell ${pathname} missing: ${token}`);
   for (const child of names.children) if (!html.includes(`href="${child}"`)) throw new Error(`Final taxonomy shell ${pathname} missing child: ${child}`);
   if (html.includes('data-irha-product-shell="true"')) throw new Error(`Taxonomy shell became a product shell: ${pathname}`);
+  if (/"@type":"(?:Product|ProductGroup)"/.test(html)) throw new Error(`${product.reference_code} publishes forbidden Product commerce schema on a quotation-only page`);
   if (html.includes('data-irha-rich-route-shell="true"')) throw new Error(`Taxonomy shell retained the generic universal shell: ${pathname}`);
 }
 

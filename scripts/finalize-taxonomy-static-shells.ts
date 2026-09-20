@@ -32,13 +32,16 @@ for (const product of manifest.products) {
     'data-irha-product-shell="true"',
     product.product_name,
     product.image_url,
-    '"@type":"Product"',
+    '"@type":"Service"',
     '"@type":"BreadcrumbList"',
   ];
   for (const token of required) {
     if (!html.includes(token)) {
       throw new Error(`Canonical product shell is incomplete (${token}): ${product.canonical_path}`);
     }
+  }
+  if (/"@type":"(?:Product|ProductGroup)"/.test(html)) {
+    throw new Error(`Quotation-only page must not publish Product commerce schema: ${product.canonical_path}`);
   }
 }
 
@@ -64,4 +67,4 @@ for (const product of manifest.products) {
 }
 
 writeFileSync(sitemapPath, sitemap, "utf8");
-console.log(`Verified 254 canonical product shells, Product/Breadcrumb schema and clean sitemap output`);
+console.log(`Verified 254 canonical product shells, Service/Breadcrumb schema and clean sitemap output`);

@@ -657,7 +657,8 @@ async function verifyRawHtml(origin, product) {
     || !canonicalMatch?.[1]?.startsWith(canonicalPath)
     || /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html)
     || exposedImages.some((url) => FORBIDDEN_MEDIA.test(url))
-    || !html.includes('"@type":"Product"')
+    || !html.includes('"@type":"Service"')
+    || /"@type":"(?:Product|ProductGroup)"/.test(html)
     || !html.includes('"@type":"BreadcrumbList"')) {
     throw new Error(`${product.sku} raw HTML identity/canonical/media/schema contract failed`);
   }

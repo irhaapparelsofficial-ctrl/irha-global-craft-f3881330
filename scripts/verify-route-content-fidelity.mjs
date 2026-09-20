@@ -267,7 +267,8 @@ function verifyProduct(pathname, html, product, expectedCanonical) {
   assert(main.includes(product.image_url), `${pathname} is missing the primary product image`);
   assert(main.includes(`/products/${product.main_category_slug}/${product.audience_slug}/${product.product_type_slug}`), `${pathname} is missing the product-type relationship`);
   const nodes = schemas(html).flatMap((schema) => schemaNodes(schema));
-  assert(nodes.some((node) => node["@type"] === "Product" && node.name === product.product_name), `${pathname} is missing matching Product schema`);
+  assert(nodes.some((node) => node["@type"] === "Service" && typeof node.name === "string" && node.name.includes(product.product_name)), `${pathname} is missing matching Service schema`);
+  assert(!nodes.some((node) => node["@type"] === "Product" || node["@type"] === "ProductGroup"), `${pathname} publishes forbidden Product commerce schema`);
   assert(nodes.some((node) => node["@type"] === "BreadcrumbList"), `${pathname} is missing BreadcrumbList schema`);
 }
 
