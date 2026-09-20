@@ -155,19 +155,22 @@ async function verifyProduct(pathname, product, sitemapImage) {
   exactMeta(document, 'meta[name="twitter:image:alt"]', expectedAlt, pathname);
 
   const schemas = routeSchemas(document, pathname);
-  const productSchema = schemaByType(schemas, "Product", pathname);
+  const serviceSchema = schemaByType(schemas, "Service", pathname);
+  if (schemas.some((schema) => schema?.["@type"] === "Product" || schema?.["@type"] === "ProductGroup")) {
+    throw new Error(`${product.reference_code} publishes forbidden Product commerce schema`);
+  }
   const webPage = schemaByType(schemas, "WebPage", pathname);
   schemaByType(schemas, "BreadcrumbList", pathname);
 
-  if (productSchema.name !== product.product_name || productSchema.url !== `${SITE_URL}${pathname}`) {
-    throw new Error(`${product.reference_code} Product schema identity mismatch`);
+  if (!String(serviceSchema.name ?? "").includes(product.product_name) || serviceSchema.url !== `${SITE_URL}${pathname}`) {
+    throw new Error(`${product.reference_code} Service schema identity mismatch`);
   }
-  const productImages = Array.isArray(productSchema.image) ? productSchema.image : [productSchema.image];
-  if (productImages[0] !== product.image_url) throw new Error(`${product.reference_code} Product.image primary mismatch`);
+  const productImages = Array.isArray(serviceSchema.image) ? serviceSchema.image : [serviceSchema.image];
+  if (productImages[0] !== product.image_url) throw new Error(`${product.reference_code} Service.image primary mismatch`);
   if (imageUrlFromPrimaryImage(webPage.primaryImageOfPage) !== product.image_url) {
     throw new Error(`${product.reference_code} WebPage.primaryImageOfPage mismatch`);
   }
-  if (webPage.mainEntity?.["@id"] !== `${SITE_URL}${pathname}#product`) {
+  if (webPage.mainEntity?.["@id"] !== `${SITE_URL}${pathname}#service`) {
     throw new Error(`${product.reference_code} WebPage.mainEntity mismatch`);
   }
   if (document.querySelector('[style*="background-image"]')?.getAttribute("style")?.includes(product.image_url)) {
