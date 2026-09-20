@@ -81,13 +81,23 @@ export default function SEO({
   const derivedProductName = productNameFromImageUrl(ogImage);
   const effectiveImageAlt = imageAlt?.trim() || productImageAlt(ogImage, derivedProductName || effectiveTitle.replace(/\s*[|—].*$/, "").trim());
   const effectiveJsonLd = override?.json_ld || jsonLd;
-  const suppliedSchemas = effectiveJsonLd ? (Array.isArray(effectiveJsonLd) ? effectiveJsonLd : [effectiveJsonLd]) : [];
-  const hasProductSchema = suppliedSchemas.some((schema) => schemaHasType(schema, "Product") || schemaHasType(schema, "ProductGroup"));
-  const productId = `${url}#product`;
-  const productSchema = type === "product" && !hasProductSchema ? {
-    "@context": "https://schema.org", "@type": "Product", "@id": productId,
-    name: effectiveTitle.replace(/\s*[|—].*$/, "").trim(), description: effectiveDescription,
-    image: [ogImage], url, brand: { "@type": "Brand", name: PUBLIC_IDENTITY.name }, manufacturer: { "@id": ORGANIZATION_ID },
+  const rawSuppliedSchemas = effectiveJsonLd ? (Array.isArray(effectiveJsonLd) ? effectiveJsonLd : [effectiveJsonLd]) : [];
+  // Irha Apparels is quotation-only: commerce rich-result markup (Product / ProductGroup)
+  // is never published because it requires offers, review or aggregateRating.
+  const suppliedSchemas = rawSuppliedSchemas.filter(
+    (schema) => !(schema && typeof schema === "object" && (schemaHasType(schema, "Product") || schemaHasType(schema, "ProductGroup"))),
+  );
+  const hasServiceSchema = suppliedSchemas.some((schema) => schemaHasType(schema, "Service"));
+  const serviceId = `${url}#service`;
+  const serviceSchema = type === "product" && !hasServiceSchema ? {
+    "@context": "https://schema.org", "@type": "Service", "@id": serviceId,
+    name: `${effectiveTitle.replace(/\s*[|—].*$/, "").trim()} — Custom Manufacturing`,
+    serviceType: "B2B custom apparel manufacturing",
+    description: effectiveDescription,
+    image: [ogImage], url,
+    provider: { "@id": ORGANIZATION_ID },
+    brand: { "@type": "Brand", name: PUBLIC_IDENTITY.name },
+    areaServed: { "@type": "Place", name: "Worldwide" },
     category: "Custom B2B apparel manufacturing",
     additionalProperty: [
       { "@type": "PropertyValue", name: "Program", value: "OEM, ODM and private label" },
@@ -95,16 +105,16 @@ export default function SEO({
       { "@type": "PropertyValue", name: "Country of origin", value: "Pakistan" },
     ],
   } : null;
-  const baseSchemas = productSchema ? [...suppliedSchemas, productSchema] : suppliedSchemas;
+  const baseSchemas = serviceSchema ? [...suppliedSchemas, serviceSchema] : suppliedSchemas;
   const schemas = baseSchemas.map((schema) => {
     if (!schema || typeof schema !== "object") return schema;
     const value = schema as Record<string, unknown>;
-    if (schemaHasType(schema, "Product") || schemaHasType(schema, "ProductGroup")) {
+    if (schemaHasType(schema, "Service")) {
       const images = Array.isArray(value.image) ? value.image.filter(Boolean) : value.image ? [value.image] : [];
       return { ...value, image: [ogImage, ...images.filter((candidate) => candidate !== ogImage)], url };
     }
     if (schemaHasType(schema, "WebPage") || schemaHasType(schema, "CollectionPage")) {
-      return { ...value, inLanguage: routeLocale, primaryImageOfPage: imageObject(ogImage), ...(type === "product" ? { mainEntity: { "@id": productId } } : {}) };
+      return { ...value, inLanguage: routeLocale, primaryImageOfPage: imageObject(ogImage), ...(type === "product" ? { mainEntity: { "@id": serviceId } } : {}) };
     }
     return schema;
   });
@@ -113,7 +123,7 @@ export default function SEO({
     schemas.unshift({
       "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url,
       name: effectiveTitle, description: effectiveDescription, isPartOf: { "@id": `${SITE_URL}/#website` },
-      mainEntity: { "@id": productId }, primaryImageOfPage: imageObject(ogImage), inLanguage: routeLocale,
+      mainEntity: { "@id": serviceId }, primaryImageOfPage: imageObject(ogImage), inLanguage: routeLocale,
     });
   }
 
