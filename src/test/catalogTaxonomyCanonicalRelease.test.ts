@@ -93,7 +93,8 @@ describe("canonical explicit B2B taxonomy release", () => {
     expect(manifest).toContain('fetchRpc<ReleasePayload>("catalog_get_public_release")');
     expect(manifest).toContain('fetchRpc<TaxonomyPayload>("catalog_get_public_taxonomy")');
     expect(shells).toContain('data-irha-product-shell="true"');
-    expect(shells).toContain('"@type": "Product"');
+    expect(shells).toContain('"@type": "Service"');
+    expect(shells).not.toContain('"@type": "Product"');
     expect(shells).toContain('"@type": "BreadcrumbList"');
     expect(sitemap).toContain("manifest.products");
     expect(redirects).toContain("BEGIN GENERATED BUYER-READY REDIRECTS");
@@ -113,7 +114,8 @@ describe("canonical explicit B2B taxonomy release", () => {
 
     expect(finalize).toContain("manifest.productCount !== 254");
     expect(finalize).toContain('data-irha-product-shell="true"');
-    expect(finalize).toContain('"@type":"Product"');
+    expect(finalize).toContain('"@type":"Service"');
+    expect(finalize).toContain('must not publish Product commerce schema');
     expect(finalize).toContain('"@type":"BreadcrumbList"');
     expect(finalize).toContain("Reference-style legacy URL leaked into the final sitemap");
     expect(finalize).not.toContain("generateTaxonomyProductShells");
