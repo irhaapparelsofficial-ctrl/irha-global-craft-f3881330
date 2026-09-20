@@ -246,7 +246,7 @@ export default function CanonicalProductDetail() {
   if (product.sku) quoteParams.set("code", product.sku);
   const quotePath = `/inquiry?${quoteParams.toString()}`;
   const metaDescription = buyerContent.seoDescription;
-  const productId = `${url}#product`;
+  const serviceId = `${url}#service`;
   const productImageAlt = `${product.name} custom manufacturing catalogue reference for ${collectionName}`;
   const breadcrumbItems = [
     { name: "Home", path: "/" },
@@ -270,18 +270,19 @@ export default function CanonicalProductDetail() {
       name: product.name,
       description: metaDescription,
       isPartOf: { "@id": WEBSITE_ID },
-      about: { "@id": productId },
-      mainEntity: { "@id": productId },
+      about: { "@id": serviceId },
+      mainEntity: { "@id": serviceId },
       inLanguage: "en",
     },
     {
       "@context": "https://schema.org",
-      "@type": "Product",
-      "@id": productId,
-      name: product.name,
+      "@type": "Service",
+      "@id": serviceId,
+      name: `Custom ${product.name} Manufacturing`,
+      serviceType: "B2B custom apparel manufacturing",
       description: buyerContent.openingAnswer,
-      sku: product.sku ?? undefined,
-      manufacturer: { "@id": ORGANIZATION_ID },
+      provider: { "@id": ORGANIZATION_ID },
+      areaServed: { "@type": "Place", name: "Worldwide" },
       category: `${category.name} > ${audienceName} > ${collectionName}`,
       url,
       image: gallery,
