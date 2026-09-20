@@ -42,14 +42,15 @@ describe("advanced product SEO and AEO contracts", () => {
     expect(manifest).toContain("row.buyer_faqs.length < 2");
   });
 
-  it("publishes truthful quotation-led Product schema without commerce inventions", () => {
+  it("publishes truthful quotation-led Service schema and never Product commerce schema", () => {
     const runtime = read("src/pages/CanonicalProductDetail.tsx");
     const shells = read("scripts/generate-static-route-shells.ts");
 
-    expect(runtime).toContain('"@type": "Product"');
-    expect(runtime).not.toContain('"@type": "Service"');
-    expect(runtime).toContain("manufacturer: { \"@id\": ORGANIZATION_ID }");
-    expect(shells).toContain('"@type": "Product"');
+    expect(runtime).toContain('"@type": "Service"');
+    expect(runtime).not.toContain('"@type": "Product"');
+    expect(runtime).toContain("provider: { \"@id\": ORGANIZATION_ID }");
+    expect(shells).toContain('"@type": "Service"');
+    expect(shells).not.toContain('"@type": "Product"');
     expect(shells).not.toContain("aggregateRating:");
     expect(shells).not.toContain("offers:");
     expect(shells).not.toContain("price:");

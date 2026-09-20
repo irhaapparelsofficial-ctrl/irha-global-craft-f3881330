@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
+import { brokeredPreviewStorage } from "./previewAuthStorage";
 import { createIrhaFetch } from "../../lib/inquiryTransportFetch";
 import {
   OWNER_SUPABASE_PROJECT_ID,
@@ -22,7 +23,7 @@ export const supabase = createClient<Database>(
       fetch: createIrhaFetch(supabaseRuntimeUrl),
     },
     auth: {
-      storage: localStorage,
+      storage: brokeredPreviewStorage(),
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true,

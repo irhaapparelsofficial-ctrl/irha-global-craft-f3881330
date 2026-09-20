@@ -141,22 +141,25 @@ function alignImageMetadata(html, imageUrl, alt) {
 
 function productSchemas(existing, product, imageUrl) {
   const canonical = `${SITE_URL}${product.canonical_path}`;
-  const productId = `${canonical}#product`;
+  const serviceId = `${canonical}#service`;
   const schemas = [];
-  let productFound = false;
+  let serviceFound = false;
   let breadcrumbFound = false;
 
   for (const schema of existing) {
-    if (schema?.["@type"] === "Product") {
+    if (schema?.["@type"] === "Product" || schema?.["@type"] === "ProductGroup") {
+      throw new Error(`${product.reference_code} publishes forbidden Product commerce schema on a quotation-only page`);
+    }
+    if (schema?.["@type"] === "Service") {
       const gallery = Array.isArray(product.gallery) ? product.gallery.map((value) => safeImageUrl(value, `${product.reference_code} gallery image`)) : [];
       schemas.push({
         ...schema,
-        "@id": productId,
+        "@id": serviceId,
         url: canonical,
-        name: product.product_name,
+        name: `Custom ${product.product_name} Manufacturing`,
         image: [imageUrl, ...gallery.filter((value) => value !== imageUrl)],
       });
-      productFound = true;
+      serviceFound = true;
       continue;
     }
     if (schema?.["@type"] === "BreadcrumbList") {
@@ -165,7 +168,7 @@ function productSchemas(existing, product, imageUrl) {
     }
   }
 
-  if (!productFound) throw new Error(`${product.reference_code} Product schema is missing before image finalization`);
+  if (!serviceFound) throw new Error(`${product.reference_code} Service schema is missing before image finalization`);
   if (!breadcrumbFound) throw new Error(`${product.reference_code} BreadcrumbList schema is missing before image finalization`);
 
   schemas.splice(1, 0, {
@@ -176,8 +179,8 @@ function productSchemas(existing, product, imageUrl) {
     name: product.seo_h1 || product.product_name,
     description: product.seo_description || product.short_description || product.product_description,
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    about: { "@id": productId },
-    mainEntity: { "@id": productId },
+    about: { "@id": serviceId },
+    mainEntity: { "@id": serviceId },
     primaryImageOfPage: imageObject(imageUrl),
     inLanguage: "en",
   });

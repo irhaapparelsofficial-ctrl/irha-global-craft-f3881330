@@ -55,7 +55,10 @@ export type ProductSchemaInput = {
   factualDescription?: string;
 };
 
-export function buildProductSchemaOrNull(
+// Quotation-only manufacturer: product detail pages publish Service markup.
+// Product/ProductGroup commerce rich-result markup is never emitted because it
+// requires offers, review or aggregateRating, none of which exist publicly.
+export function buildManufacturingServiceSchemaOrNull(
   input: ProductSchemaInput,
 ): object | null {
   const { slot, familyFullSlugPath, approvedImageUrl, factualDescription } = input;
@@ -69,17 +72,20 @@ export function buildProductSchemaOrNull(
   );
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: slot.workingTitle,
+    "@type": "Service",
+    "@id": `${canonical}#service`,
+    name: `Custom ${slot.workingTitle} Manufacturing`,
+    serviceType: "B2B custom apparel manufacturing",
     url: canonical,
     image: approvedImageUrl,
-    sku: slot.referenceCode,
+    identifier: slot.referenceCode,
     ...(factualDescription ? { description: factualDescription } : {}),
     brand: {
       "@type": "Brand",
       name: ORGANIZATION_NAME,
     },
-    manufacturer: { "@id": PUBLIC_IDENTITY.organizationId },
+    provider: { "@id": PUBLIC_IDENTITY.organizationId },
+    areaServed: { "@type": "Place", name: "Worldwide" },
   };
 }
 
