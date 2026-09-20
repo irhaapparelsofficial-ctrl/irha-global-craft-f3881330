@@ -478,7 +478,7 @@ async function crawlCanonical(path: string, kind: string, product: ProductExpect
     if (!signals.schema.types.includes("Service")) add(findings, "critical", "missing_service_schema", path, "Service schema is missing");
     if (signals.schema.types.includes("Product") || signals.schema.types.includes("ProductGroup")) add(findings, "critical", "forbidden_product_schema", path, "Product commerce rich-result schema must not be published on quotation-only pages");
     if (!signals.schema.types.includes("BreadcrumbList")) add(findings, "high", "missing_breadcrumb_schema", path, "BreadcrumbList schema is missing");
-    if (signals.schema.productNames.length && !signals.schema.productNames.includes(product.product.name)) add(findings, "high", "product_schema_name_mismatch", path, "Product schema name differs from visible product name");
+    if (signals.schema.productNames.length && !signals.schema.productNames.some((name) => name.includes(product.product.name))) add(findings, "high", "service_schema_name_mismatch", path, "Service schema name does not reference the visible product name");
     if (!signals.visibleBreadcrumb) add(findings, "high", "missing_visible_breadcrumb", path, "Visible breadcrumb is missing");
     if (!signals.inquiryCta) add(findings, "high", "missing_inquiry_cta", path, "Product inquiry CTA is missing");
     if (!signals.primaryImage) add(findings, "critical", "missing_product_image", path, "Primary product image is missing");
