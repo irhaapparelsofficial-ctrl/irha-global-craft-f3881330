@@ -4,7 +4,7 @@ import {
   buildBreadcrumbListSchema,
   buildCollectionPageSchema,
   buildOrganizationSchema,
-  buildProductSchemaOrNull,
+  buildManufacturingServiceSchemaOrNull,
   humanizeSlug,
 } from "./seoStructuredData";
 import type { ProductSlot } from "./catalogTaxonomyManifest";
@@ -46,23 +46,23 @@ describe("seoStructuredData", () => {
     expect(org.url).toBe(`${APEX_ORIGIN}/`);
   });
 
-  it("Product schema returns null unless slot is fully publishable + media approved", () => {
+  it("Service schema returns null unless slot is fully publishable + media approved", () => {
     expect(
-      buildProductSchemaOrNull({
+      buildManufacturingServiceSchemaOrNull({
         slot: approvedSlot({ draftStatus: "in_review" }),
         familyFullSlugPath: "sportswear/men/mens-football-shorts",
         approvedImageUrl: "https://irhaapparels.com/img/a.jpg",
       }),
     ).toBeNull();
     expect(
-      buildProductSchemaOrNull({
+      buildManufacturingServiceSchemaOrNull({
         slot: approvedSlot({ mediaStatus: "pending_review" }),
         familyFullSlugPath: "sportswear/men/mens-football-shorts",
         approvedImageUrl: "https://irhaapparels.com/img/a.jpg",
       }),
     ).toBeNull();
     expect(
-      buildProductSchemaOrNull({
+      buildManufacturingServiceSchemaOrNull({
         slot: approvedSlot(),
         familyFullSlugPath: "sportswear/men/mens-football-shorts",
         approvedImageUrl: undefined,
@@ -70,14 +70,14 @@ describe("seoStructuredData", () => {
     ).toBeNull();
   });
 
-  it("Product schema omits fabricated fields (no offers, price, rating, availability)", () => {
-    const schema = buildProductSchemaOrNull({
+  it("Service schema omits Product commerce markup and fabricated fields", () => {
+    const schema = buildManufacturingServiceSchemaOrNull({
       slot: approvedSlot(),
       familyFullSlugPath: "sportswear/men/mens-football-shorts",
       approvedImageUrl: "https://irhaapparels.com/img/a.jpg",
       factualDescription: "B2B manufacturing planned record.",
     }) as Record<string, unknown>;
-    expect(schema["@type"]).toBe("Product");
+    expect(schema["@type"]).toBe("Service");
     for (const forbidden of [
       "offers",
       "price",
@@ -88,10 +88,11 @@ describe("seoStructuredData", () => {
       "gtin",
       "gtin13",
       "mpn",
+      "sku",
     ]) {
       expect(schema).not.toHaveProperty(forbidden);
     }
-    expect(schema.sku).toBe("IRHA-SPT-MEN-SHR-001");
+    expect(schema.identifier).toBe("IRHA-SPT-MEN-SHR-001");
     expect(schema.url).toBe(
       `${APEX_ORIGIN}/sportswear/men/mens-football-shorts/mens-football-shorts-design-01`,
     );
