@@ -81,7 +81,11 @@ async function inquiryPayload(service: SupabaseClient, sourceId: string, base: J
 
   const context = record(data.lead_context);
   const intent = text(data.intent, 80).toLowerCase() || text(context.intent, 80).toLowerCase() || "rfq";
-  const product = text(context.product_name, 300) || firstText(context.product_names) || text(data.category, 300) || "General inquiry";
+  // Match the admin inquiry product label, including code-only briefs.
+  const productName = text(context.product_name, 300);
+  const productCode = text(context.product_code, 100);
+  const productLabel = productName ? `${productName}${productCode ? ` · ${productCode}` : ""}` : productCode;
+  const product = productLabel || firstText(context.product_names) || text(data.category, 300) || "General inquiry";
   const buyer = text(data.company, 240) || text(data.name, 240) || "Buyer";
   const buyerType = text(context.buyer_type, 160);
   const sourcePage = text(context.source_page, 800) || text(context.current_page, 800) || text(data.source, 800);
