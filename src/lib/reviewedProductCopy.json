@@ -1,0 +1,74 @@
+[
+  {
+    "code": "P002",
+    "slug": "knee-length-lederhosen",
+    "name": "Knee Length Lederhosen",
+    "path": "/products/bavarian-trachten-wear/men/lederhosen/knee-length-lederhosen",
+    "category": "bavarian-trachten-wear",
+    "description": "Knee-length lederhosen for Trachten retailers and private-label collections. Define the knee-length fit, waistband, front flap, leg closures, embroidery placement and lining before sampling. Share your size chart, preferred leather characteristics, trims and hardware references so the development sample can be assessed for mobility, fit and finish. Minimum order: 20 pieces per style and colour, with mixed sizes.",
+    "material": "Confirm leather type, surface finish, thickness, lining and embroidery thread against approved swatches and the development sample."
+  },
+  {
+    "code": "P017",
+    "slug": "traditional-dirndl",
+    "name": "Traditional Dirndl",
+    "path": "/products/bavarian-trachten-wear/women/dirndl-dresses/traditional-dirndl",
+    "category": "bavarian-trachten-wear",
+    "description": "Develop a classic dirndl for traditional Bavarian and Austrian clothing collections. Brief the bodice shape, neckline, closure, skirt length, apron dimensions and fastening. Send your measurement chart and reference images; check bodice fit, skirt balance and apron alignment in the development sample before bulk approval. Minimum order: 20 pieces per style and colour, with mixed sizes.",
+    "material": "Specify bodice, skirt and apron fabrics separately, including composition, weight, lining and colour matching. Confirm against swatches."
+  },
+  {
+    "code": "P019",
+    "slug": "linen-dirndl",
+    "name": "Linen Dirndl",
+    "path": "/products/bavarian-trachten-wear/women/dirndl-dresses/linen-dirndl",
+    "category": "bavarian-trachten-wear",
+    "description": "Develop a linen dirndl for seasonal Trachten collections. Specify the desired linen content, handle and texture, skirt length, bodice lining and apron fabric rather than assuming all components use the same material. Review opacity, fit and care requirements with swatches and a development sample before confirming production. Minimum order: 20 pieces per style and colour, with mixed sizes.",
+    "material": "Confirm natural fibre content or blend, fabric weight, lining and apron material in the buyer-approved specification; assess shrinkage requirements."
+  },
+  {
+    "code": "P021",
+    "slug": "velvet-dirndl",
+    "name": "Velvet Dirndl",
+    "path": "/products/bavarian-trachten-wear/women/dirndl-dresses/velvet-dirndl",
+    "category": "bavarian-trachten-wear",
+    "description": "Develop a velvet dirndl for occasionwear and seasonal Trachten collections. Share the desired pile appearance, bodice construction, skirt length, apron contrast and closure details. Confirm the velvet direction, colour consistency and lining on the development sample before approving bulk cutting. Minimum order: 20 pieces per style and colour, with mixed sizes.",
+    "material": "Specify velvet composition, pile, weight, colour and lining by swatch; confirm care requirements and fabric direction during development."
+  },
+  {
+    "code": "P025",
+    "slug": "oktoberfest-dirndl",
+    "name": "Oktoberfest Dirndl",
+    "path": "/products/bavarian-trachten-wear/women/dirndl-dresses/oktoberfest-dirndl",
+    "category": "bavarian-trachten-wear",
+    "description": "Plan an Oktoberfest dirndl wholesale range around your target selling season, fit and delivery needs. Send the desired neckline, skirt lengths, apron colour combinations, closures, size breakdown and packaging brief. Approve a complete outfit sample before confirming fabric, order quantities and production scheduling. Minimum order: 20 pieces per style and colour, with mixed sizes.",
+    "material": "Agree bodice, skirt and apron materials, colourways and trims against swatches, with separate care and labelling requirements where applicable."
+  },
+  {
+    "code": "P060",
+    "slug": "classic-leather-coat",
+    "name": "Classic Leather Coat",
+    "path": "/products/premium-leather-apparel/men/jackets-outerwear/classic-leather-coat",
+    "category": "premium-leather-apparel",
+    "description": "Develop a classic leather coat for a wholesale or private-label outerwear range. Brief the coat length, silhouette, collar, lapel, pocket design, closure and lining. Supply your size chart and preferred leather appearance; assess movement, sleeve fit, seam finish and hardware placement in the development sample. Minimum order: 20 pieces per style and colour, with mixed sizes.",
+    "material": "Confirm leather species or alternative material, thickness, finish, lining and hardware against buyer-approved samples; no fixed material composition is assumed."
+  },
+  {
+    "code": "P137",
+    "slug": "heavyweight-t-shirt",
+    "name": "Heavyweight T-Shirt",
+    "path": "/products/streetwear-activewear/unisex/tops/heavyweight-t-shirt",
+    "category": "streetwear-activewear",
+    "description": "Develop a heavyweight T-shirt for a streetwear or private-label basics collection. Specify target GSM, jersey composition, body width, shoulder shape, sleeve length and neck rib. Agree print or embroidery artwork and placement, then check the sample for fit, neckline recovery and wash-test requirements. Minimum order: 50 pieces per style and colour, with mixed sizes.",
+    "material": "Confirm jersey fibre composition, target GSM, finish and neck rib specification by swatch; agree shrinkage and colourfastness requirements before bulk."
+  },
+  {
+    "code": "P141",
+    "slug": "premium-zip-hoodie",
+    "name": "Premium Zip Hoodie",
+    "path": "/products/streetwear-activewear/unisex/tops/premium-zip-hoodie",
+    "category": "streetwear-activewear",
+    "description": "Develop a premium zip hoodie for private-label streetwear or activewear. Brief the zipper type and length, hood construction, pocket layout, cuff and hem rib, body fit and branding placements. Review zipper operation, seam alignment and sample fit before finalising the bulk order. Minimum order: 50 pieces per style and colour, with mixed sizes.",
+    "material": "Specify fleece or other knit composition, target GSM, brushed or unbrushed finish, rib recovery and zipper hardware; confirm by approved sample."
+  }
+]
