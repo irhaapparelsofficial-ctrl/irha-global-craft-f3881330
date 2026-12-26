@@ -1,3 +1,5 @@
+import reviewedProductCopy from "./reviewedProductCopy.json";
+
 export type BuyerReadyFaq = {
   question: string;
   answer: string;
@@ -550,7 +552,11 @@ export function resolveBuyerReadyProductContent(
   ];
   const openingAnswer = openingAnswers[narrativeVariant];
 
-  const materialGuidance = category.materialReview;
+  // Only explicitly reviewed, route-matched content may override the safe generated copy.
+  const reviewed = reviewedProductCopy.find((entry) => entry.slug === slug && entry.name === name && entry.category === mainCategorySlug);
+  const reviewedDescription = reviewed && !hasBlockedBuyerReadyTerm(reviewed.description) ? clean(reviewed.description) : "";
+  const reviewedMaterial = reviewed && !hasBlockedBuyerReadyTerm(reviewed.material) ? clean(reviewed.material) : "";
+  const materialGuidance = reviewedMaterial || category.materialReview;
   const constructionGuidance =
     `For ${name}, sampling and quality review focus on ${productType.construction}. ` +
     `The production standard is the approved sample, measurement chart and order specification, with checks for ${category.qualityFocus}.`;
@@ -606,7 +612,7 @@ export function resolveBuyerReadyProductContent(
     `Before a ${name} quotation is confirmed, the buyer records ${decisionSummary}, market, size-and-colour quantities, artwork, labels, packing and destination. Sample review then checks ${productType.construction}, measurements and ${category.qualityFocus} against the order specification.`,
     `Development starts with the ${name} use case and these decisions: ${decisionPoints.join("; ")}. Material direction, measurements, branding, packaging and destination are reviewed before quotation; the sample is assessed for ${productType.construction} and ${category.qualityFocus}.`,
   ];
-  const productDescription = `${openingAnswer} ${descriptionClosings[narrativeVariant]}`;
+  const productDescription = reviewedDescription || `${openingAnswer} ${descriptionClosings[narrativeVariant]}`;
 
   const seoTitle =
     usableSeoTitle(input.seo_title, name)
@@ -649,6 +655,7 @@ export function resolveBuyerReadyProductContent(
   ];
   const bodyText = [
     openingAnswer,
+    ...(reviewedDescription ? [reviewedDescription] : []),
     "Buyer and collection uses",
     ...buyerUseCases,
     "Material and construction decisions",
